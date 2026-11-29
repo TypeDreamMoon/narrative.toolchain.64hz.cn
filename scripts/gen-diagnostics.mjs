@@ -3,14 +3,19 @@
  * every code's summary and explanation. One page per segment (DNS1xxx ... DNS9xxx), an index with the
  * segment table. Run after the plugin's code table changes:
  *
- *   node scripts/gen-diagnostics.mjs [path/to/Diagnostics.md]
+ *   node scripts/gen-diagnostics.mjs path/to/DreamNarrative/Docs/Diagnostics.md
  *
- * The default path is the plugin as it sits next to the test host on the author's machine.
+ * The path can also come from the DREAMNARRATIVE_DIAGNOSTICS environment variable.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
-const source = process.argv[2] ?? 'I:/UnrealProject_Moon/DEV_58/DreamNarrativeTestHost/Plugins/DreamNarrative/Docs/Diagnostics.md';
+const source = process.argv[2] ?? process.env.DREAMNARRATIVE_DIAGNOSTICS;
+if (!source) {
+	console.error('Usage: node scripts/gen-diagnostics.mjs path/to/DreamNarrative/Docs/Diagnostics.md');
+	console.error('       (or set DREAMNARRATIVE_DIAGNOSTICS to that path)');
+	process.exit(1);
+}
 const out = path.resolve('content/docs/diagnostics');
 const text = fs.readFileSync(source, 'utf8').replace(/\r\n/g, '\n');
 
